@@ -11,7 +11,7 @@
       "source": "./",
       "skills": ["./skills/"],
       "strict": false,
-      "description": "Twelve workflow skills: roast, humanizer, session-handoff, goal, email-strategy, keyword-guidelines, surfer-keyword-tester, hc-rank, migration-analysis, codex, entity-consistency-sweep, framer-code-components.",
+      "description": "Fourteen workflow skills: roast, humanizer, session-handoff, goal, email-strategy, keyword-guidelines, surfer-keyword-tester, hc-rank, migration-analysis, codex, entity-consistency-sweep, framer-code-components, gbp-audit, gbp-gap-scan.",
       "author": {
         "name": "Crecera Digital",
         "url": "https://creceradigital.com"

@@ -13,7 +13,9 @@
     "migration-analysis",
     "roast",
     "session-handoff",
-    "surfer-keyword-tester"
+    "surfer-keyword-tester",
+    "gbp-audit",
+    "gbp-gap-scan"
   ],
   "exclude_globs": [
     "**/calibration/*/",
@@ -218,6 +220,167 @@
       "pattern": "Verb\\s+Interactive",
       "replace": "the dev partner",
       "regex": true
+    },
+    {
+      "_why": "gbp-audit: /core-30 is an unpublished internal skill; describe the output generically.",
+      "scope": "gbp-audit/**",
+      "pattern": "Outputs a client-ready XLSX workbook and a JSON file that feeds directly into `/core-30`.",
+      "replace": "Outputs a client-ready XLSX workbook, a Markdown report and a JSON file that can feed a website build.",
+      "regex": false
+    },
+    {
+      "_why": "gbp-audit: as above, deliverables table.",
+      "scope": "gbp-audit/**",
+      "pattern": "| Pre-fills `/core-30` Phase 0 input |",
+      "replace": "| Input for service pages, schema and the site build |",
+      "regex": false
+    },
+    {
+      "_why": "gbp-audit: Phase 3.5 can use DataForSEO; list it so the prerequisites are complete.",
+      "scope": "gbp-audit/**",
+      "pattern": "- **Python** — `python` with `openpyxl` installed",
+      "replace": "- **DataForSEO MCP** (optional) — review history for Phase 3.5; the Apify scrape can stand in\n- **Python** — `python` with `openpyxl` installed",
+      "regex": false
+    },
+    {
+      "_why": "gbp-audit: example GBP name is a real client listing.",
+      "scope": "gbp-audit/**",
+      "pattern": "OnDemand Painters - Chicago",
+      "replace": "Brightline Painting Co. - Denver",
+      "regex": false
+    },
+    {
+      "_why": "gbp-audit: internal standards doc the recipient does not have.",
+      "scope": "gbp-audit/**",
+      "pattern": "has one been run on `docs/RANK-GRID-STANDARD.md` settings?",
+      "replace": "has a local rank grid (geogrid) been run for the main terms?",
+      "regex": false
+    },
+    {
+      "_why": "gbp-audit: /core-30 is internal.",
+      "scope": "gbp-audit/**",
+      "pattern": "they do NOT drive page count — `/core-30` Step 1b decides pages by search intent.",
+      "replace": "they do NOT decide how many website pages to build; page count should follow search intent.",
+      "regex": false
+    },
+    {
+      "_why": "gbp-audit: report template carries our agency name.",
+      "scope": "gbp-audit/**",
+      "pattern": "**Prepared by:** Crecera Digital",
+      "replace": "**Prepared by:** [Your name or agency]",
+      "regex": false
+    },
+    {
+      "_why": "gbp-audit: /core-30 is internal.",
+      "scope": "gbp-audit/**",
+      "pattern": "4. Run /core-30 with finalized GBP data",
+      "replace": "4. Build or update the website pages that back each approved category",
+      "regex": false
+    },
+    {
+      "_why": "gbp-audit: the JSON example is a real client listing (address, phone, URL, categories), and the section after it documents the internal /core-30 handoff. Replace both with a fictional example.",
+      "scope": "gbp-audit/**",
+      "pattern": "(?s)#### JSON Output \\(feeds `/core-30`\\).*?(?=## Error Handling)",
+      "replace": "#### JSON Output\n\n```json\n{\n  \"business_name\": \"Brightline Painting Co.\",\n  \"service_type\": \"painter\",\n  \"audit_date\": \"YYYY-MM-DD\",\n  \"locations\": [\n    {\n      \"gbp_name\": \"Brightline Painting Co.\",\n      \"city\": \"Denver\",\n      \"state\": \"CO\",\n      \"address\": \"123 Example St, Denver, CO 80202\",\n      \"phone\": \"+15555550100\",\n      \"website\": \"https://example.com/locations/denver/\",\n      \"primary_category\": \"Painter\",\n      \"current_categories\": [\"Painter\", \"Painting\", \"Dry wall contractor\"],\n      \"recommended_categories\": [\"Painting contractor\"],\n      \"recommended_removals\": [],\n      \"services\": {\n        \"Painting\": [\"Interior painting\", \"Exterior painting\", \"...\"],\n        \"Drywall\": [\"...\"]\n      },\n      \"rating\": 4.9,\n      \"reviews\": 48,\n      \"reviews_last_90_days\": 6\n    }\n  ],\n  \"category_gaps\": [\n    {\n      \"category\": \"Painting contractor\",\n      \"affects_profiles\": [\"Denver\", \"...\"],\n      \"priority\": \"high\",\n      \"competitor_frequency\": \"4/5 markets\"\n    }\n  ]\n}\n```\n\nSave as: `[BusinessSlug]-GBP-Audit-[YYYY-MM].json`\n\nThe JSON carries everything a website build needs per location: business name, city/state, primary and secondary categories, services per category, phone and address (for schema markup).\n\n---\n\n",
+      "regex": true
+    },
+    {
+      "_why": "gbp-audit: residual client name in examples.",
+      "scope": "gbp-audit/**",
+      "pattern": "OnDemand Painters",
+      "replace": "Brightline Painting Co.",
+      "regex": false
+    },
+    {
+      "_why": "gbp-gap-scan: example input names a real client and its markets.",
+      "scope": "gbp-gap-scan/SKILL.md",
+      "pattern": "Services: painter, dry wall repair, fence painting\nGeographies: Chicago, St Louis, Kansas City MO\nClient: OnDemand Painters",
+      "replace": "Services: painter, drywall repair, cabinet painting\nGeographies: Denver, Phoenix, Tampa\nClient: Example Painting Co.",
+      "regex": false
+    },
+    {
+      "_why": "gbp-gap-scan: Core 30 is internal methodology naming.",
+      "scope": "gbp-gap-scan/SKILL.md",
+      "pattern": "   - Core 30 implications (service pages, schema types, FAQ topics)",
+      "replace": "   - Website implications (service pages, schema types, FAQ topics)",
+      "regex": false
+    },
+    {
+      "_why": "gbp-gap-scan: a gap is a candidate, not a recommendation; say so for readers without our context.",
+      "scope": "gbp-gap-scan/SKILL.md",
+      "pattern": "- Add a \"markets\" column showing which geographies each category/service appears in\n",
+      "replace": "- Add a \"markets\" column showing which geographies each category/service appears in\n\nA gap is a candidate, not a recommendation. Only recommend adding a category or service the client genuinely offers; flag the rest for manual review.\n",
+      "regex": false
+    },
+    {
+      "_why": "gbp-gap-scan: the delivery step pushes to our Google Drive via CLAUDE.md folder IDs and an internal rclone script; it cannot work elsewhere.",
+      "scope": "gbp-gap-scan/SKILL.md",
+      "pattern": "(?s)### Step 7 — Present results and deliver outputs.*\\Z",
+      "replace": "### Step 7 — Present results\nShow the user the gap summary inline, then list the paths of the three files.\n",
+      "regex": true
+    },
+    {
+      "_why": "gbp-gap-scan reference: Core 30 is internal methodology naming.",
+      "scope": "gbp-gap-scan/reference.md",
+      "pattern": "The output feeds directly into GBP optimization and the Core 30 website build workflow.",
+      "replace": "The output feeds GBP optimization and the website build that backs it.",
+      "regex": false
+    },
+    {
+      "_why": "gbp-gap-scan reference: real client in examples.",
+      "scope": "gbp-gap-scan/reference.md",
+      "pattern": "OnDemand Painters",
+      "replace": "Example Painting Co.",
+      "regex": false
+    },
+    {
+      "_why": "gbp-gap-scan reference: Core 30 naming.",
+      "scope": "gbp-gap-scan/reference.md",
+      "pattern": "### Core 30 Implications",
+      "replace": "### Website Implications",
+      "regex": false
+    },
+    {
+      "_why": "gbp-gap-scan reference: LLM Info is internal methodology and stays out of the public repo.",
+      "scope": "gbp-gap-scan/reference.md",
+      "pattern": "- LLM Info page sections: {list}\n",
+      "replace": "",
+      "regex": false
+    },
+    {
+      "_why": "gbp-gap-scan reference: Core 30 / WaaS are internal offer names.",
+      "scope": "gbp-gap-scan/reference.md",
+      "pattern": "## Workflow for the Core 30 Build\n\nThe gap analysis output maps directly to the WaaS Core 30 website build:",
+      "replace": "## How the Output Feeds the Website\n\nThe gap analysis output maps to the website build:",
+      "regex": false
+    },
+    {
+      "_why": "gbp-gap-scan reference: drop the LLM Info item and renumber the list.",
+      "scope": "gbp-gap-scan/reference.md",
+      "pattern": "4\\. \\*\\*LLM Info Pages\\*\\*[^\\n]*\\n5\\. (\\*\\*FAQ Generation\\*\\*[^\\n]*\\n)6\\. ",
+      "replace": "4. \\g<1>5. ",
+      "regex": true
+    },
+    {
+      "_why": "gbp-gap-scan reference: the example's search terms, categories, rating, review count and date are a real client scan; make the example fully fictional.",
+      "scope": "gbp-gap-scan/reference.md",
+      "pattern": "\"scan_date\": \"2026-04-06\",\n    \"categories_searched\": [\"painter\", \"dry wall repair\", \"fence painting\"],",
+      "replace": "\"scan_date\": \"YYYY-MM-DD\",\n    \"categories_searched\": [\"painter\", \"drywall repair\", \"cabinet painting\"],",
+      "regex": false
+    },
+    {
+      "_why": "As above.",
+      "scope": "gbp-gap-scan/reference.md",
+      "pattern": "\"additional_categories\": [\"Dry wall contractor\", \"Gutter service\", \"Painting\", \"Water damage restoration service\"],",
+      "replace": "\"additional_categories\": [\"Painting contractor\", \"Dry wall contractor\"],",
+      "regex": false
+    },
+    {
+      "_why": "As above.",
+      "scope": "gbp-gap-scan/reference.md",
+      "pattern": "\"rating\": 5.0,\n    \"reviews\": 104",
+      "replace": "\"rating\": 4.8,\n    \"reviews\": 120",
+      "regex": false
     }
   ],
   "_comment_leak_patterns": "scrub.py FAILS the build if any of these survive into skills/.",
@@ -251,6 +414,13 @@
     "gh[pousr]_[A-Za-z0-9]{20,}",
     "AIza[0-9A-Za-z_\\-]{30,}",
     "(?i)bearer\\s+[A-Za-z0-9._\\-]{20,}",
-    "-----BEGIN [A-Z ]*PRIVATE KEY-----"
+    "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+    "(?i)ondemandpainters",
+    "(?i)/core-30\\b",
+    "(?i)\\bcore[ -]30\\b",
+    "RANK-GRID-STANDARD",
+    "(?i)rclone-sync",
+    "(?i)\\bwaas\\b",
+    "(?i)prepared by:\\*\\*\\s*crecera"
   ]
 }

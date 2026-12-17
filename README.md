@@ -18,7 +18,7 @@ This repo is a plugin marketplace. Inside Claude Code:
 /plugin install crecera-skills@crecera
 ```
 
-That installs all twelve. They're namespaced under the plugin, so they appear as
+That installs all fourteen. They're namespaced under the plugin, so they appear as
 `/crecera-skills:roast`, `/crecera-skills:humanizer` and so on — no collisions with
 skills you already have. If the install summary says `Run /reload-plugins to activate`,
 run that.
@@ -68,6 +68,8 @@ names: skills trigger from their `description`, so describing the task is enough
 | [`hc-rank`](skills/hc-rank) | Looks up a domain's Harmonic Centrality from Common Crawl's Web Graph, single or bulk, to prioritise link building toward the web's link core. Reads the published ranks file directly — no paid API. | Python 3, ~2.4 GB download |
 | [`migration-analysis`](skills/migration-analysis) | Two-workflow migration risk analysis for rebuilds and replatforms: pre-migration content/IA risk from a project status workbook, then a tiered page-level plan with redirect mapping and a risk register. | Crawl + GA4/GSC exports |
 | [`codex`](skills/codex) | Hands a plan, diff or question to the OpenAI Codex CLI for a second opinion, with multi-turn sessions. | Codex CLI |
+| [`gbp-audit`](skills/gbp-audit) | Audits a local business's Google Business Profile(s) against the top Maps results in each metro: categories to add and remove (only ones the business does and the site backs), services, review velocity, and a safe edit sequence. Outputs an XLSX sign-off checklist, a Markdown report and JSON. | Apify, Playwright MCP, Python 3 |
+| [`gbp-gap-scan`](skills/gbp-gap-scan) | Market-wide GBP scan by service type × city: which categories and services competitors list that the client doesn't, ranked by frequency and how many markets they show up in. Outputs an XLSX gap matrix, a Markdown summary and JSON. | DataForSEO, Firecrawl, Python 3 |
 | [`entity-consistency-sweep`](skills/entity-consistency-sweep) | Off-site consistency audit — harvests how third-party surfaces describe a brand, diffs each against a canonical entity kit, and ranks the remediations that matter. ¹ | Gumshoe, DataForSEO, scraper |
 | [`framer-code-components`](skills/framer-code-components) | Framer code component constraints, layout annotations, property controls and authoring practice. ² | Framer |
 
